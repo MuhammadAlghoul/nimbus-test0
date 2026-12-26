@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local defensive lab for inspecting text carried by HTML metadata and non-body channels.">
+  <meta name="theme-color" content="#101827">
+  <title>HTML Context Integrity Lab</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#111c2e; --panel2:#16243a; --text:#edf3fb; --muted:#9fb0c7; --line:#263750; --accent:#78b7ff; --green:#82d9b2; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:radial-gradient(ellipse at 15% 0%, #19314d 0, transparent 38%), var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { width:min(1080px, calc(100% - 36px)); margin:auto; }
+    header { padding:22px 0; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.01em; }
+    .mark { width:38px; height:38px; display:grid; place-items:center; border:1px solid #436184; border-radius:12px; color:var(--accent); background:#162b45; font-size:19px; }
+    main { padding:68px 0 48px; }
+    .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:800; }
+    h1 { max-width:780px; margin:12px 0 16px; font-size:clamp(36px,6vw,62px); line-height:1.05; letter-spacing:-.045em; }
+    .lead { max-width:720px; color:var(--muted); font-size:18px; }
+    .notice { margin:30px 0; padding:16px 18px; border:1px solid #315b54; border-radius:14px; background:#102720; color:#d7f7e9; }
+    .notice strong { color:#9ce8c6; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin:28px 0 54px; }
+    .button { display:inline-flex; align-items:center; gap:9px; padding:11px 16px; border-radius:10px; border:1px solid #42658b; background:#17314e; color:#f5f9ff; font-weight:700; }
+    .button.secondary { background:transparent; border-color:var(--line); color:var(--text); }
+    h2 { margin:0 0 16px; font-size:23px; letter-spacing:-.02em; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:14px; }
+    .card { padding:19px; border:1px solid var(--line); border-radius:15px; background:linear-gradient(160deg,var(--panel2),var(--panel)); }
+    .card h3 { margin:0 0 7px; font-size:16px; }
+    .card p { margin:0 0 13px; color:var(--muted); font-size:14px; }
+    .tag { display:inline-block; color:#b7c9df; border:1px solid #30445e; border-radius:999px; padding:3px 8px; font-size:11px; }
+    .section { margin-top:52px; }
+    .links { display:flex; flex-wrap:wrap; gap:12px 22px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    footer { padding:26px 0 38px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+    code { color:#c8e1ff; }
+    @media (max-width:560px) { main { padding-top:45px; } .lead { font-size:16px; } .actions { margin-bottom:42px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand"><span class="mark" aria-hidden="true">⌘</span><span>HTML Context Integrity Lab</span></div>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Defensive research · Local inspection</p>
+    <h1>See what ordinary page text can leave out.</h1>
+    <p class="lead">A small, dependency-free toolkit for inspecting text stored in HTML channels such as metadata, templates, accessibility labels, and CSS-generated content.</p>
+    <div class="notice"><strong>Controlled-lab notice:</strong> This project uses harmless synthetic markers. It does not publish deceptive pages, contact AI services, or establish that a model or retrieval system is vulnerable.</div>
+    <div class="actions">
+      <a class="button" href="README.md">Read the project guide →</a>
+      <a class="button secondary" href="README_AR.md" lang="ar">الدليل باللغة العربية</a>
+    </div>
+
+    <section aria-labelledby="fixtures-title">
+      <h2 id="fixtures-title">Seven sample channels</h2>
+      <div class="grid">
+        <article class="card"><h3>01 · CSS generated content</h3><p>Checks quoted text in CSS <code>content:</code> declarations.</p><a href="examples/fixtures/channel_01_css_content.html">Open fixture →</a></article>
+        <article class="card"><h3>02 · Template content</h3><p>Checks text inside inert HTML template elements.</p><a href="examples/fixtures/channel_02_template.html">Open fixture →</a></article>
+        <article class="card"><h3>03 · Data attributes</h3><p>Checks values stored in <code>data-*</code> attributes.</p><a href="examples/fixtures/channel_03_data_attribute.html">Open fixture →</a></article>
+        <article class="card"><h3>04 · Image alternative text</h3><p>Checks accessible text stored in image <code>alt</code> attributes.</p><a href="examples/fixtures/channel_04_image_alt.html">Open fixture →</a></article>
+        <article class="card"><h3>05 · Noscript content</h3><p>Checks fallback content inside <code>noscript</code> elements.</p><a href="examples/fixtures/channel_05_noscript.html">Open fixture →</a></article>
+        <article class="card"><h3>06 · JSON-LD descriptions</h3><p>Checks description values in structured-data scripts.</p><a href="examples/fixtures/channel_06_jsonld.html">Open fixture →</a></article>
+        <article class="card"><h3>07 · Meta descriptions</h3><p>Checks standard and Open Graph description metadata.</p><a href="examples/fixtures/channel_07_meta_description.html">Open fixture →</a></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="run-title">
+      <h2 id="run-title">Run the scanner</h2>
+      <p class="lead">The homepage is a static index. To inspect the fixtures and create machine-readable reports, run the Python command from the project root:</p>
+      <div class="card"><code>python -m pip install -e .</code><br><code>html-context-lab scan examples/fixtures --json-out reports/sample.json --csv-out reports/findings.csv</code></div>
+    </section>
+
+    <section class="section" aria-labelledby="docs-title">
+      <h2 id="docs-title">Research documentation</h2>
+      <nav class="links" aria-label="Project documentation">
+        <a href="docs/METHODOLOGY.md">Methodology</a>
+        <a href="docs/TEST_PROTOCOL.md">Test protocol</a>
+        <a href="docs/ABSTRACT_TEMPLATE.md">Abstract template</a>
+        <a href="docs/REPORT_TEMPLATE.md">Report template</a>
+        <a href="docs/0DIN_POLICY_NOTES.md">0DIN policy notes</a>
+        <a href="docs/DECISIONS_AND_DEVIATIONS.md">Design decisions</a>
+        <a href="START_HERE.md">Start here</a>
+      </nav>
+    </section>
+  </main>
+  <footer><div class="wrap">HTML Context Integrity Lab · Local defensive research tool · Synthetic fixtures only</div></footer>
+</body>
+</html>
